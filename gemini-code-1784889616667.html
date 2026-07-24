@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'Élégance | Fine Dining & Restaurant</title>
+  <style>
+    /* --- CSS RESET & GLOBALS --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    :root {
+      --primary: #c59d5f;
+      --dark: #111111;
+      --light-dark: #1a1a1a;
+      --light: #f8f9fa;
+      --text-muted: #aaaaaa;
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      background-color: var(--dark);
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: var(--primary);
+      color: #fff;
+      border: 1px solid var(--primary);
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: var(--primary);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid #fff;
+    }
+
+    .btn-outline:hover {
+      background: #fff;
+      color: var(--dark);
+    }
+
+    /* --- NAVIGATION --- */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(17, 17, 17, 0.95);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), 
+                  url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      padding-top: 80px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      font-weight: 300;
+      letter-spacing: 3px;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #ddd;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    /* --- ABOUT SECTION --- */
+    .about {
+      padding: 100px 0;
+      background: var(--light-dark);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-img img {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .about-text h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: var(--primary);
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* --- MENU SECTION --- */
+    .menu {
+      padding: 100px 0;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .menu-item {
+      background: var(--light-dark);
+      padding: 25px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-left: 3px solid var(--primary);
+    }
+
+    .menu-item-info h4 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .menu-item-info p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .menu-item-price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+    }
+
+    /* --- RESERVATION SECTION --- */
+    .reservation {
+      padding: 100px 0;
+      background: var(--light-dark);
+    }
+
+    .reservation-form {
+      max-width: 700px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group.full-width {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .form-group input, 
+    .form-group select, 
+    .form-group textarea {
+      padding: 12px;
+      background: var(--dark);
+      border: 1px solid #333;
+      border-radius: 4px;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .form-group input:focus, 
+    .form-group select:focus, 
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background: #0a0a0a;
+      padding: 50px 0 20px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      text-align: center;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+      text-align: left;
+    }
+
+    .footer-col h4 {
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .footer-col p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .copyright {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid #222;
+      padding-top: 20px;
+    }
+
+    /* --- RESPONSIVE DESIGN --- */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        justify-content: center;
+        gap: 15px;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .reservation-form {
+        grid-template-columns: 1fr;
+      }
+      .form-group.full-width {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="container navbar">
+      <a href="#" class="logo">L'ÉLÉGANCE</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#reservation">Book Table</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <h1>EXQUISITE FLAVORS & FINE DINING</h1>
+      <p>Experience an unforgettable culinary journey prepared by world-class chefs using locally sourced fresh ingredients.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn">Explore Menu</a>
+        <a href="#reservation" class="btn btn-outline">Book a Table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="about">
+    <div class="container about-grid">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Restaurant Ambiance">
+      </div>
+      <div class="about-text">
+        <h3>Crafting Memorable Culinary Experiences</h3>
+        <p>Founded with a passion for excellence, L'Élégance offers a harmonious blend of traditional cooking techniques and modern creative presentation.</p>
+        <p>Whether you're celebrating a special occasion or enjoying a relaxed night out, our team ensures every moment spent with us is delightful.</p>
+        <a href="#reservation" class="btn">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section id="menu" class="menu">
+    <div class="container">
+      <div class="section-title">
+        <h2>Chef's Special Menu</h2>
+        <p>Handcrafted dish selections made daily</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Truffle Risotto</h4>
+            <p>Arborio rice, wild mushrooms, black truffle oil, fresh parmesan</p>
+          </div>
+          <div class="menu-item-price">$28</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Grilled Ribeye Steak</h4>
+            <p>Prime beef, rosemary garlic butter, roasted seasonal vegetables</p>
+          </div>
+          <div class="menu-item-price">$42</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Pan-Seared Salmon</h4>
+            <p>Atlantic salmon, lemon butter sauce, asparagus, potato puree</p>
+          </div>
+          <div class="menu-item-price">$34</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Burrata Salad</h4>
+            <p>Fresh burrata, heirloom tomatoes, pesto, balsamic glaze</p>
+          </div>
+          <div class="menu-item-price">$18</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Chocolate Lava Cake</h4>
+            <p>Warm chocolate cake, liquid center, vanilla bean ice cream</p>
+          </div>
+          <div class="menu-item-price">$14</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Craft Cocktail / Wine</h4>
+            <p>Ask your server for our sommelier recommendations</p>
+          </div>
+          <div class="menu-item-price">$16</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION SECTION -->
+  <section id="reservation" class="reservation">
+    <div class="container">
+      <div class="section-title">
+        <h2>Book A Table</h2>
+        <p>Reserve your dining experience in advance</p>
+      </div>
+      <form class="reservation-form">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="john@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="date">Date</label>
+          <input type="date" id="date" required>
+        </div>
+        <div class="form-group">
+          <label for="time">Time</label>
+          <input type="time" id="time" required>
+        </div>
+        <div class="form-group full-width">
+          <label for="guests">Number of Guests</label>
+          <select id="guests">
+            <option value="1">1 Person</option>
+            <option value="2" selected>2 People</option>
+            <option value="4">4 People</option>
+            <option value="6">6+ People</option>
+          </select>
+        </div>
+        <div class="form-group full-width">
+          <button type="submit" class="btn" style="width: 100%;">Confirm Reservation</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-col">
+        <h4>L'ÉLÉGANCE</h4>
+        <p>Delivering unforgettable culinary experiences every single day.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Opening Hours</h4>
+        <p>Mon - Thu: 5:00 PM - 10:00 PM</p>
+        <p>Fri - Sun: 12:00 PM - 11:00 PM</p>
+      </div>
+      <div class="footer-col">
+        <h4>Location & Contact</h4>
+        <p>123 Gourmet Avenue, Food District</p>
+        <p>Phone: +1 (555) 019-2834</p>
+        <p>Email: info@lelegance.com</p>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 L'Élégance Restaurant. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
